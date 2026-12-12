@@ -90,6 +90,33 @@ builder.Services.AddSwaggerGen();
 // Build application
 var app = builder.Build();
 
+// Apply database migrations in development
+if (app.Environment.IsDevelopment())
+{
+    await using var scope = app.Services.CreateAsyncScope();
+
+    var logger = scope.ServiceProvider
+        .GetRequiredService<ILogger<ApplicationDbContext>>();
+
+    try
+    {
+        var dbContext = scope.ServiceProvider
+            .GetRequiredService<ApplicationDbContext>();
+
+        logger.LogInformation("Applying database migrations...");
+
+        await dbContext.Database.MigrateAsync();
+
+        logger.LogInformation(
+            "Database migrations applied successfully.");
+    }
+    catch (Exception ex)
+    {
+        logger.LogCritical(ex, "Database migration failed.");
+        throw;
+    }
+}
+
 // Development tools
 if (app.Environment.IsDevelopment())
 {

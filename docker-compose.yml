@@ -1,7 +1,7 @@
+name: coffee-v2
 services:
   base:
     image: postgres:16
-    container_name: project_coffee_db
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
@@ -11,10 +11,15 @@ services:
       - "${POSTGRES_PORT}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
 
   redis:
     image: redis:7
-    container_name: project_coffee_redis
     restart: unless-stopped
     ports:
       - "${REDIS_PORT}:6379"
@@ -24,19 +29,19 @@ services:
     build:
       context: ./Backend
       dockerfile: Dockerfile
-    container_name: project_coffee_backend
     restart: unless-stopped
     ports:
         - "${BACKEND_PORT}:8080"
     depends_on:
-      - base
-      - redis
+      base:
+        condition: service_healthy
+      redis:
+        condition: service_started
 
   frontend:
     build:
       context: ./Frontend
       dockerfile: Dockerfile
-    container_name: project_coffee_frontend
     restart: unless-stopped
     ports:
         - "${FRONTEND_PORT}:5173"

@@ -8,3 +8,9 @@ Frontend/dist/
 .vscode/
 .idea/
 .DS_Store
+
+# Local development configuration
+.env.local
+
+# Local project archives
+/COFFEE-2.0.zip
