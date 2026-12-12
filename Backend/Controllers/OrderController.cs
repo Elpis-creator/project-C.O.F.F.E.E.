@@ -49,11 +49,26 @@ public class OrderController(IOrderService orderService) : ControllerBase
         try
         {
             var order = await _orderService.GetByIdAsync(id);
-            return Ok(new ApiResponse<OrderResponseDto> { Success = true, Data = order });
+
+            // BE-01: Prevent unauthorized access to other users' orders.
+            if (!IsAdmin && order.UserId != CurrentUserId)
+            {
+                return Forbid();
+            }
+
+            return Ok(new ApiResponse<OrderResponseDto>
+            {
+                Success = true,
+                Data = order
+            });
         }
         catch (KeyNotFoundException)
         {
-            return NotFound(new ApiResponse<object> { Success = false, Message = "Order not found." });
+            return NotFound(new ApiResponse<object>
+            {
+                Success = false,
+                Message = "Order not found."
+            });
         }
     }
 
@@ -84,7 +99,7 @@ public class OrderController(IOrderService orderService) : ControllerBase
         {
             return NotFound(new ApiResponse<object> { Success = false, Message = ex.Message });
         }
-        catch (UnauthorizedAccessException ex)
+        catch (UnauthorizedAccessException)
         {
             return Forbid();
         }
