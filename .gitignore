@@ -11,6 +11,19 @@ Frontend/dist/
 
 # Local development configuration
 .env.local
+.env.*
+*.env
+!.env.example
+*.pfx
+*.p12
+*.key
+*.pem
+appsettings.Local.json
+appsettings.*.local.json
+secrets.local.json
+/Downloads/project-C.O.F.F.E.E.-main/Backend/Data/ApplicationDbContextFactory.cs
+/Downloads/project-C.O.F.F.E.E.-main/Backend/appsettings.Development.json
+/Downloads/project-C.O.F.F.E.E.-main/Backend/appsettings.json
 
 # Local project archives
 /COFFEE-2.0.zip

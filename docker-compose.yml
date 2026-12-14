@@ -4,11 +4,11 @@ services:
     image: postgres:16
     restart: unless-stopped
     environment:
-      POSTGRES_DB: ${POSTGRES_DB}
-      POSTGRES_USER: ${POSTGRES_USER}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB:?Required}
+      POSTGRES_USER: ${POSTGRES_USER:?Required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Required}
     ports:
-      - "${POSTGRES_PORT}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:?Required}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
@@ -22,16 +22,25 @@ services:
     image: redis:7
     restart: unless-stopped
     ports:
-      - "${REDIS_PORT}:6379"
+      - "127.0.0.1:${REDIS_PORT:?Required}:6379"
   backend:
     environment:
-     - ASPNETCORE_ENVIRONMENT=Development
+      ASPNETCORE_ENVIRONMENT: Development
+      POSTGRES_HOST: base
+      POSTGRES_DB: ${POSTGRES_DB:?Required}
+      POSTGRES_USER: ${POSTGRES_USER:?Required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Required}
+      ConnectionStrings__Redis: redis:6379
+      JwtData__SigningKey: ${JWT_SIGNING_KEY:?Required}
+      JwtData__Issuer: ${JWT_ISSUER:?Required}
+      JwtData__Audience: ${JWT_AUDIENCE:?Required}
+      JwtData__ExpirationInHours: ${JWT_EXPIRATION_HOURS:?Required}
     build:
       context: ./Backend
       dockerfile: Dockerfile
     restart: unless-stopped
     ports:
-        - "${BACKEND_PORT}:8080"
+      - "127.0.0.1:${BACKEND_PORT:?Required}:8080"
     depends_on:
       base:
         condition: service_healthy
@@ -46,7 +55,7 @@ services:
       API_PROXY_TARGET: ${API_PROXY_TARGET:-http://backend:8080}
     restart: unless-stopped
     ports:
-      - "${FRONTEND_PORT}:5173"
+      - "127.0.0.1:${FRONTEND_PORT:?Required}:5173"
     depends_on:
       - backend
 

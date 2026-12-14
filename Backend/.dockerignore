@@ -1,0 +1,13 @@
+**/.env
+**/.env.*
+**/*.env
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/appsettings.Local.json
+**/appsettings.*.local.json
+**/secrets.local.json
+bin
+obj
+out

@@ -5,19 +5,22 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 
 using project_coffee.Data;
+using project_coffee.Configurations;
 using project_coffee.Models;
 using project_coffee.Services;
 using project_coffee.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
+RuntimeConfiguration.Validate(builder.Configuration);
+var database = RuntimeConfiguration.Database(builder.Configuration);
 
 // CORS
 builder.Services.AddCors(options =>
 {
     options.AddPolicy("AllowFrontend", policy =>
     {
-        policy
-            .WithOrigins("http://localhost:5173")
+        if (builder.Environment.IsDevelopment())
+            policy.WithOrigins("http://localhost:5173", "http://localhost:5174")
             .AllowAnyHeader()
             .AllowAnyMethod()
             .AllowCredentials();
@@ -26,9 +29,7 @@ builder.Services.AddCors(options =>
 
 // PostgreSQL
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
-    options.UseNpgsql(
-        builder.Configuration.GetConnectionString("Database")
-    )
+    options.UseNpgsql(database)
 );
 
 // Redis
@@ -52,6 +53,7 @@ builder.Services.AddAuthentication(options =>
         ValidateAudience = true,
         ValidateLifetime = true,
         ValidateIssuerSigningKey = true,
+        ValidAlgorithms = [SecurityAlgorithms.HmacSha256],
 
         ValidIssuer = builder.Configuration["JwtData:Issuer"],
         ValidAudience = builder.Configuration["JwtData:Audience"],
@@ -110,10 +112,9 @@ if (app.Environment.IsDevelopment())
         logger.LogInformation(
             "Database migrations applied successfully.");
     }
-    catch (Exception ex)
+    catch (Exception)
     {
-        logger.LogCritical(ex, "Database migration failed.");
-        throw;
+        throw new InvalidOperationException("Database migration failed. Check database access and schema.");
     }
 }
 
