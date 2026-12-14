@@ -77,7 +77,7 @@ public class AuthService(
         _applicationDbContext.RefreshTokens.RemoveRange(oldTokens);
 
         var expiredTokens = _applicationDbContext.RefreshTokens
-            .Where(x => x.ExpireOnUtc < DateTime.UtcNow);
+            .Where(x => x.UserId == user.Id && x.ExpireOnUtc < DateTime.UtcNow);
         _applicationDbContext.RefreshTokens.RemoveRange(expiredTokens);
 
         var accessToken = _tokenService.GenerateAccessToken(user);
