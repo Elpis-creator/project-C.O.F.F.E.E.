@@ -2,10 +2,14 @@
 import {spawnSync} from 'node:child_process'
 import {randomUUID} from 'node:crypto'
 import {mkdirSync,writeFileSync} from 'node:fs'
+import {isolated} from '../BE-04/stack.mjs'
+
+if (!isolated) await import('../BE-03/local-target.mjs')
 
 const prefix = 'BE02' + randomUUID().replaceAll('-', '')
 const results = [], accounts = []
 function sql(input) {
+  if (isolated) return isolated.sql(input)
   const cmd = ['compose','--env-file','.env.local','-p','coffee-v2','exec','-T','base',
     'sh','-c','psql -X -qAt -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"']
   const r = spawnSync('docker',cmd,{input,encoding:'utf8',windowsHide:true})
@@ -17,7 +21,7 @@ function uuid(id) {
   return "'"+id+"'"
 }
 async function http(method,path,key,body) {
-  const r = await fetch('http://127.0.0.1:8081/api/'+path,{
+  const r = await fetch((isolated?.api ?? 'http://127.0.0.1:8081/api/')+path,{
     method, redirect:'error', signal:AbortSignal.timeout(15000),
     headers:{'Content-Type':'application/json',...(key?{Authorization:'Bearer '+key}:{})},
     body:JSON.stringify(body)
@@ -48,7 +52,7 @@ function test(group,name,expected,actual,reason='') {
   if(status==='FAIL') console.log(group,name,expected,actual)
 }
 function save() {
-  const output = new URL('../../report-evidence/BE-02/',import.meta.url)
+  const output = new URL(isolated ? '../../report-evidence/BE-04/api/' : '../../report-evidence/BE-02/',import.meta.url)
   mkdirSync(output,{recursive:true})
   for(const [file,groups] of [['08-http-test-results','COX'],['09-database-constraints','D'],['10-security-regression','S']]){
     const rows = results.filter(r=>groups.includes(r[0]))
@@ -155,7 +159,7 @@ async function run(){
     test('S',method+' '+label,expected+' без змін',r.code+' '+(baseline===JSON.stringify(await read())?'без змін':'зміни'))
   }
   // Use only with separate owner approval for this run.
-  if(process.argv.includes('--temporary-admin')){
+  if(isolated || process.argv.includes('--temporary-admin')){
     const admin=await register('Admin')
     const single=await http('GET',path,admin)
     test('S','Admin GET замовлення','200 ID збігається',
@@ -207,6 +211,7 @@ function cleanup(){
 }
 try {
   await run()
+  if (isolated && (results.length !== 84 || results.some(r => r[4] !== 'PASS'))) process.exitCode=1
   if(results.some(r=>r[4]==='FAIL')) process.exitCode=1
 } catch(e) {
   console.error('Stopped',e instanceof Error && !e.message.includes('SQL') ? e.name : 'SQL error')

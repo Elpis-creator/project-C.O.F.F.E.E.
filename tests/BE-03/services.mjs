@@ -1,9 +1,11 @@
 import {spawnSync} from 'node:child_process'
+import {isolated} from '../BE-04/stack.mjs'
 function check(name,ok){
   console.log(name,ok?'PASS':'FAIL')
   if(!ok)process.exitCode=1
 }
 function compose(args,input){
+  if(isolated) return isolated.compose(args,input)
   const result=spawnSync('docker',['compose','--env-file','.env.local','-p','coffee-v2',...args],
     {input,encoding:'utf8',windowsHide:true})
   return result.status===0?result.stdout.trim():null
@@ -22,11 +24,14 @@ check('BE-02 constraints',constraints==='2')
 check('test accounts absent',users==='0')
 for(const [port,path,type] of [[8081,'/api/Product','application/json'],[8081,'/swagger/index.html','text/html'],
   [5174,'/','text/html'],[5174,'/api/Product','application/json']]){
-  const r=await fetch('http://127.0.0.1:'+port+path,{redirect:'error',signal:AbortSignal.timeout(10000)})
-  check(port+path,r.status===200&&r.headers.get('content-type')?.startsWith(type))
+  if(isolated && port===5174) continue
+  const url=isolated ? new URL(path,isolated.api) : 'http://127.0.0.1:'+port+path
+  const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(10000)})
+  check((isolated?'backend':port)+path,r.status===200&&r.headers.get('content-type')?.startsWith(type))
 }
 for(const origin of ['http://localhost:5174','https://untrusted.invalid']){
-  const r=await fetch('http://127.0.0.1:8081/api/Product',{headers:{Origin:origin}})
+  const r=await fetch((isolated?.api ?? 'http://127.0.0.1:8081/api/')+'Product',
+    {headers:{Origin:origin},redirect:'error',signal:AbortSignal.timeout(10000)})
   const allowed=r.headers.get('access-control-allow-origin')
   check('CORS '+origin,r.status===200&&(origin.endsWith('5174')?allowed===origin:allowed===null))
 }

@@ -1,10 +1,12 @@
-import './local-target.mjs'
+import {isolated} from '../BE-04/stack.mjs'
+if (!isolated) await import('./local-target.mjs')
 import {randomUUID} from 'node:crypto'
 import {spawnSync} from 'node:child_process'
 const tag='BE03'+randomUUID().replaceAll('-','')
 const email=tag+'@example.invalid'
 const password=randomUUID()+'Aa9!'
 function sql(input){
+  if (isolated) return isolated.sql(input)
   const r=spawnSync('docker',['compose','--env-file','.env.local','-p','coffee-v2','exec','-T','base',
     'sh','-c','psql -qAtX -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"'],
     {input,encoding:'utf8',windowsHide:true})
@@ -16,7 +18,7 @@ function check(name,ok){
   if(!ok)process.exitCode=1
 }
 async function request(path,data,headers={}){
-  return fetch('http://127.0.0.1:8081/api/'+path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json',...headers},
+  return fetch((isolated?.api ?? 'http://127.0.0.1:8081/api/')+path,{method:data?'POST':'GET',headers:{'Content-Type':'application/json',...headers},
     body:data ? JSON.stringify(data) : undefined,redirect:'error',signal:AbortSignal.timeout(10000)})
 }
 const auth=jwt=>request('Order/my',null,{Authorization:'Bearer '+jwt})
