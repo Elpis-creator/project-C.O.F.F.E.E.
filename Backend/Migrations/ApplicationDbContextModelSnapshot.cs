@@ -110,7 +110,10 @@ namespace project_coffee.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("CartItem", (string)null);
+                    b.ToTable("CartItem", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_CartItem_Quantity", "\"Quantity\" BETWEEN 1 AND 100");
+                        });
                 });
 
             modelBuilder.Entity("project_coffee.Models.Category", b =>
@@ -182,7 +185,10 @@ namespace project_coffee.Migrations
 
                     b.HasIndex("ProductId");
 
-                    b.ToTable("OrderProduct", (string)null);
+                    b.ToTable("OrderProduct", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_OrderProduct_Quantity", "\"Quantity\" BETWEEN 1 AND 100");
+                        });
                 });
 
             modelBuilder.Entity("project_coffee.Models.Product", b =>

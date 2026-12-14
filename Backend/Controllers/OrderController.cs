@@ -41,6 +41,14 @@ public class OrderController(IOrderService orderService) : ControllerBase
         {
             return BadRequest(new ApiResponse<object> { Success = false, Message = ex.Message });
         }
+        catch (QuantityValidationException ex)
+        {
+            return BadRequest(new ApiResponse<object>
+            {
+                Success = false,
+                Message = ex.Message
+            });
+        }
     }
 
     [HttpGet("{id}")]
@@ -104,6 +112,10 @@ public class OrderController(IOrderService orderService) : ControllerBase
             return Forbid();
         }
         catch (InvalidOperationException ex)
+        {
+            return BadRequest(new ApiResponse<object> { Success = false, Message = ex.Message });
+        }
+        catch (QuantityValidationException ex)
         {
             return BadRequest(new ApiResponse<object> { Success = false, Message = ex.Message });
         }
