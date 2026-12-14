@@ -9,10 +9,15 @@
 | BE-09 | Автоматическое применение миграций EF Core в Development, healthcheck PostgreSQL и ожидание готовности БД при запуске Backend | [PR #1](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/1), `cf063ba` |
 | BE-10 | Прокси Vite для /api и исправление маршрутизации между контейнерами | [PR #2](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/2), `1c606c1` |
 | BE-01 | Проверка владельца заказа с сохранением разграничения ролей User и Admin | [PR #3](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/3), `0eedae9` |
+| BE-02 | Серверная валидация количества, ограничения PostgreSQL, защита от потери обновлений и исправление ввода в корзине | [PR #4](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/4), `daf47a8` |
 
 ## BE-02 — «Серверна валідація кількості товарів»
 
-**14.12.2026 — заключительная проверка пройдена.** Ветка `fix/BE-02-quantity-validation`. Статус доски на момент исходной синхронизации — In Progress.
+**14.12.2026 — завершено, GitHub Projects — Done.** [PR #4](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/4) влит в `development` обычным merge-коммитом `daf47a8cb5eda60cfde03acc75c6333da82ac048`. Сохранены коммиты `cfe18b8`, `86c26bd` и ветка `fix/BE-02-quantity-validation`.
+
+После слияния сборка прошла с 4 предупреждениями и без ошибок. EF Core и git diff --check прошли, сервисы доступны, оба CHECK активны. Дерево файлов совпадает с версией, прошедшей 84 проверки. [Подробности](TEST_REPORT.md).
+
+На [доске](https://github.com/users/Elpis-creator/projects/1) выполнено 4 из 27 задач (14,8 %), в Backlog Part 2 осталось 23. За первую неделю выполнено 4 из 6 (66,7 %). BE-03 и BE-04 остаются в очереди.
 
 Изменённые файлы относительно Backend/
 
