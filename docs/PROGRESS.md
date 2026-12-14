@@ -54,7 +54,7 @@
 
 ## BE-03 — «Безпечне зберігання конфігурації»
 
-14.12.2026 · `fix/BE-03-secure-configuration` от `daf47a8`. **In Progress, технический статус READY FOR REVIEW.** На доске 4 Done, 1 In Progress, 22 Backlog Part 2. Прогресс 4/27 (14,8 %), первая неделя 4/6 (66,7 %). Документация закрытия BE-02 опубликована отдельно в [PR #5](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/5), merge-коммит `d3510d4892a20b9aa3cd8e627d2b1c33201d48c6`. Локальная ветка BE-03 сохранена на исходной базе без интеграции обновлённой development.
+14.12.2026 · `fix/BE-03-secure-configuration` от `daf47a8`. **In Progress, технический статус READY FOR REVIEW.** На доске 4 Done, 1 In Progress, 22 Backlog Part 2. Прогресс 4/27 (14,8 %), первая неделя 4/6 (66,7 %). Документация закрытия BE-02 опубликована отдельно в [PR #5](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/5), merge-коммит `d3510d4892a20b9aa3cd8e627d2b1c33201d48c6`. При интеграции origin/development в BE-03 сохранены результаты закрытия BE-02 и последующих проверок BE-03. Конфликты затронули только MASTER_PLAN.md и TEST_REPORT.md.
 
 - Из индекса исключены .env и три файла дополнительной копии с секретами. Локальные файлы сохранены. Очищены настройки Backend и фабрика EF. Добавлены .env.example, правила исключений Git и Docker, проверки конфигурации и привязка всех четырёх портов к loopback.
 - Обновлены Microsoft.Bcl.Cryptography и затронутые аудитом пакеты Frontend. NU1903 устранено. Повторные аудиты NuGet и npm не выявили известных уязвимых зависимостей.
