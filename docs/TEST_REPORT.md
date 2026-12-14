@@ -148,6 +148,32 @@ GitHub Projects — 5/27 (18,5 %), Backlog Part 2 — 22, Week 1 — 5/6 (83,3 %
 
 npm ci, TypeScript, Vite, аудит npm и обоих проектов NuGet прошли. Известных уязвимостей не выявлено. Сохраняются два CS8604 и 12 ошибок ESLint с одним предупреждением. Полный ESLint завершился с кодом 1, проверка новых замечаний прошла. actionlint 1.7.12 и git diff --check прошли. Удалённый CI не запускался.
 
+## BE-04 · 14.12.2026 · Testing
+
+[PR #8](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/8) · [CI #49396027293](https://github.com/Elpis-creator/project-C.O.F.F.E.E./actions/runs/49396027293). Первый запуск для `f5ef6f0b97eff387f2dd7e88477ec3dafbaaaa0d` прошёл за 79 секунд на GitHub-hosted Ubuntu. Все четыре задания успешны.
+
+| Задание | Время | Проверенный результат |
+| --- | ---: | --- |
+| backend | 47 с | TRX 34 PASS, 0 FAIL, 0 SKIP. Cobertura 135/3541 строк (3,81 %), 55/378 ветвей (14,55 %) |
+| frontend | 16 с | Сборка, типы, 2 проверки Zod. Прежние 12 ошибок и 1 предупреждение ESLint |
+| api-regression | 75 с | 14 startup, 84 BE-02, 8 auth, 9 services. Пять миграций, очистка подтверждена |
+| security | 21 с | 8 проверок конфигурации, NuGet и npm без известных уязвимостей |
+
+Всего 159 PASS. Артефакты backend-results и api-results проверены локально. Причина различия покрытия ветвей с Windows не установлена. Негативная проверка ESLint с дополнительным замечанием завершилась кодом 1. До публикации добавлена проверка полноты TRX и покрытия. Исправления после запуска не требовались.
+
+## BE-04 · закрытие · Done
+
+14.12.2026 завершены BE-04 и Week 1 (6/6). [PR #8](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/8) · [CI #49397225123](https://github.com/Elpis-creator/project-C.O.F.F.E.E./actions/runs/49397225123). Merge SHA `39b2c35c18024d8adae995e4833ed831b0ec44ac`. На Ubuntu после слияния за 85 с прошли все четыре задания и 159 проверок.
+
+| Задание | Время | Подтверждение |
+| --- | ---: | --- |
+| backend | 41 с | TRX 34 PASS, 0 FAIL, 0 SKIP. Cobertura 135/3541 строк (3,81 %), 55/378 ветвей (14,55 %) |
+| frontend | 15 с | Типы, сборка, 2 проверки Zod, прежние 12 ошибок и 1 предупреждение ESLint |
+| api-regression | 81 с | 14 startup, 84 BE-02, 8 auth, 9 services. Пять миграций, очистка подтверждена |
+| security | 34 с | 8 проверок конфигурации, NuGet и npm без известных уязвимостей |
+
+Артефакты backend-results и api-results проверены в report-evidence/BE-04/run-49397225123/. Дерево файлов совпадает с HEAD PR. Полный локальный набор повторно не запускался. В coffee-v2 пройдены 11 проверок, включая API, Swagger, Frontend, прокси, Redis, миграцию PostgreSQL и обе проверки CHECK на уровне схемы. Контейнеры и том сохранены. На доске Done 6/27 (22,2 %), Backlog Part 2 21.
+
 ## Шаблон следующего прогона
 
 - Задача, дата, ветка, коммит и незакоммиченные изменения — …

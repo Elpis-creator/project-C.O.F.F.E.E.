@@ -11,6 +11,7 @@
 | BE-01 | Проверка владельца заказа с сохранением разграничения ролей User и Admin | [PR #3](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/3), `0eedae9` |
 | BE-02 | Серверная валидация количества, ограничения PostgreSQL, защита от потери обновлений и исправление ввода в корзине | [PR #4](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/4), `daf47a8` |
 | BE-03 | Защита конфигурации, ротация секретов coffee-v2 и обновление зависимостей | [PR #6](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/6), `1273830` |
+| BE-04 | xUnit, изолированная регрессия и GitHub Actions | [PR #8](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/8), `39b2c35` |
 
 ## BE-02 — «Серверна валідація кількості товарів»
 
@@ -69,8 +70,10 @@
 
 Финальный прогон перед слиянием — 129 PASS, 0 FAIL, 0 SKIP. После слияния деревья совпали. Backend собран без ошибок, EF Core без расхождений, git diff --check и 11 проверок сервисов прошли. Действующие секреты в индексе и отслеживаемых файлах не обнаружены. Старые секреты остаются в истории Git и могут использоваться в других окружениях. Redis без собственной аутентификации, refresh-токены хранятся в БД. CI отсутствует. Сохраняются два CS8604 и прежние 12 ошибок и одно предупреждение ESLint.
 
-## BE-04 · In Progress · 14.12.2026
+## BE-04 · Done · 14.12.2026
 
-Документацию закрытия BE-03 сохранили в [PR #7](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/7) и объединили с development коммитом `24fc819065ec773270c1c042514eec38f33962a8`. От него создана ветка `feature/BE-04-testing-ci`. На доске Done 5/27 (18,5 %), In Progress 1, Backlog Part 2 21. Week 1 выполнено 5/6 (83,3 %).
+Документацию закрытия BE-03 сохранили в [PR #7](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/7) и объединили с development коммитом `24fc819065ec773270c1c042514eec38f33962a8`. От него создана ветка `feature/BE-04-testing-ci`. На доске Done 6/27 (22,2 %), Testing 0, In Progress 0, Backlog Part 2 21. Week 1 выполнено 6/6 (100 %).
 
-Добавлены [xUnit, изолированная регрессия и CI](TESTING.md). Локально прошли 34 модульных случая и 125 адаптированных сценариев. Ещё четыре проверки зависят от локального окружения. Реализация готова к проверке владельцем. Публикация, успешный запуск GitHub Actions и согласованное слияние ещё предстоят.
+Добавлены [xUnit, изолированная регрессия и CI](TESTING.md). Локально прошли 34 модульных случая и 125 адаптированных сценариев. Ещё четыре проверки зависят от локального окружения. [PR #8](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/8) · [CI #49396027293](https://github.com/Elpis-creator/project-C.O.F.F.E.E./actions/runs/49396027293). На коммите `f5ef6f0b97eff387f2dd7e88477ec3dafbaaaa0d` все четыре задания прошли на Ubuntu, 159 PASS.
+
+14.12.2026 завершены BE-04 и Week 1 (6/6). [PR #8](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/8) · [CI #49397225123](https://github.com/Elpis-creator/project-C.O.F.F.E.E./actions/runs/49397225123). Merge SHA `39b2c35c18024d8adae995e4833ed831b0ec44ac`. На Ubuntu после слияния за 85 с прошли все четыре задания и 159 проверок. Карточка переведена из Testing в Done.
