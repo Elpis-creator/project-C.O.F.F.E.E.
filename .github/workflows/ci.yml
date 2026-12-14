@@ -1,0 +1,112 @@
+name: CI
+on:
+  pull_request:
+    branches: [development]
+  push:
+    branches: [development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - run: dotnet restore tests/Backend.UnitTests
+      - run: dotnet build tests/Backend.UnitTests --no-restore
+      - run: dotnet test tests/Backend.UnitTests --no-build --logger trx --collect "XPlat Code Coverage" --results-directory results
+      - name: Verify test counts and coverage
+        shell: pwsh
+        run: ./tests/BE-04/reports.ps1 -Directory results
+      - name: Publish unit reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          retention-days: 7
+          if-no-files-found: error
+          name: backend-results
+          path: |
+            results/*.trx
+            results/*/coverage.cobertura.xml
+
+  frontend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: npm ci --ignore-scripts --no-audit
+        working-directory: Frontend
+      - run: npm exec -- tsc -b
+        working-directory: Frontend
+      - run: npm exec -- vite build
+        working-directory: Frontend
+      - run: node tests/BE-03/schemas.mjs
+      - name: ESLint (only existing diagnostics allowed)
+        run: node tests/BE-04/lint.mjs
+
+  api-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: dotnet build Backend/project-coffee.csproj
+      - run: |
+          set -o pipefail
+          mkdir -p report-evidence/BE-04/api
+          node tests/BE-03/startup.mjs | tee report-evidence/BE-04/api/startup.txt
+          node tests/BE-04/api.mjs | tee report-evidence/BE-04/api/regression.txt
+      - name: Publish regression reports
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          retention-days: 7
+          if-no-files-found: error
+          name: api-results
+          path: report-evidence/BE-04/api/
+
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: dotnet restore tests/Backend.UnitTests
+      - run: node tests/BE-03/config.mjs --public-only
+      - run: node tests/BE-04/audit.mjs
+      - run: npm audit
+        working-directory: Frontend

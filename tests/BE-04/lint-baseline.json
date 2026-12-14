@@ -1,0 +1,15 @@
+[
+  "src/api/instance.ts:23:30:2:@typescript-eslint/no-explicit-any",
+  "src/api/instance.ts:61:36:2:@typescript-eslint/no-explicit-any",
+  "src/api/instance.ts:9:18:2:@typescript-eslint/no-explicit-any",
+  "src/pages/CategoryPage.tsx:22:9:2:react-hooks/set-state-in-effect",
+  "src/pages/ProductPage.tsx:39:9:2:react-hooks/set-state-in-effect",
+  "src/pages/UserProfile.tsx:30:9:2:react-hooks/set-state-in-effect",
+  "src/pages/auth/Login.tsx:43:23:2:@typescript-eslint/no-explicit-any",
+  "src/pages/auth/Register.tsx:34:21:2:@typescript-eslint/no-unused-vars",
+  "src/pages/auth/Register.tsx:48:23:2:@typescript-eslint/no-explicit-any",
+  "src/pages/orders/AdminOrders.tsx:19:9:2:react-hooks/set-state-in-effect",
+  "src/pages/orders/OrderDetailsPage.tsx:22:9:2:react-hooks/set-state-in-effect",
+  "src/pages/orders/OrderDetailsPage.tsx:23:8:1:react-hooks/exhaustive-deps",
+  "src/pages/orders/OrdersPage.tsx:34:9:2:react-hooks/set-state-in-effect"
+]

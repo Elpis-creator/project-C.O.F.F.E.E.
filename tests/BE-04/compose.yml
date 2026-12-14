@@ -1,0 +1,45 @@
+services:
+  base:
+    image: postgres:16
+    tmpfs:
+      - /var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: ${BE04_DB:?}
+      POSTGRES_USER: ${BE04_DB:?}
+      POSTGRES_PASSWORD: ${BE04_PASSWORD:?}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7
+    tmpfs:
+      - /data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  backend:
+    build: ../../Backend
+    depends_on:
+      base:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1::8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_HTTP_PORTS: 8080
+      POSTGRES_HOST: base
+      POSTGRES_DB: ${BE04_DB:?}
+      POSTGRES_USER: ${BE04_DB:?}
+      POSTGRES_PASSWORD: ${BE04_PASSWORD:?}
+      ConnectionStrings__Redis: redis:6379
+      JwtData__SigningKey: ${BE04_KEY:?}
+      JwtData__Issuer: be04
+      JwtData__Audience: regression
+      JwtData__ExpirationInHours: "1"
+      Logging__LogLevel__Default: Warning

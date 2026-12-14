@@ -30,3 +30,6 @@ secrets.local.json
 
 # Academic report evidence
 /report-evidence/
+/tests/Backend.UnitTests/bin/
+/tests/Backend.UnitTests/obj/
+/tests/Backend.UnitTests/TestResults/
