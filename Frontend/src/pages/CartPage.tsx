@@ -6,17 +6,12 @@ export default function CartPage() {
     const [cart, setCart] = useState<Cart | null>(null);
     const [error, setError] = useState("");
 
-    const loadCart = async () => {
-        try {
-            const data = await getCart();
-            setCart(data);
-        } catch {
-            setError("Failed to load cart.");
-        }
-    };
-
     useEffect(() => {
-        loadCart();
+        let active = true;
+        getCart()
+            .then(data => { if (active) setCart(data); })
+            .catch(() => { if (active) setError("Failed to load cart."); });
+        return () => { active = false; };
     }, []);
 
     const handleQuantityChange = async (productId: string, quantity: number) => {
@@ -40,14 +35,14 @@ export default function CartPage() {
     const handleClear = async () => {
         try {
             await clearCart();
-            loadCart();
+            setCart(await getCart());
         } catch {
             setError("Failed to clear cart.");
         }
     };
 
     if (!cart) {
-        return <p>Завантаження...</p>;
+        return <p>{error || "Завантаження..."}</p>;
     }
 
     return (
@@ -62,10 +57,23 @@ export default function CartPage() {
                         <p>{item.productName} — {item.price} грн</p>
                         <p>{item.isAvailable ? "Доступний" : "Недоступний"}</p>
                         <input
+                            key={item.quantity}
                             type="number"
                             min={1}
-                            value={item.quantity}
-                            onChange={(e) => handleQuantityChange(item.productId, Number(e.target.value))}
+                            max={100}
+                            defaultValue={item.quantity}
+                            onKeyDown={e => {
+                                if (e.key === "Enter") e.currentTarget.blur();
+                            }}
+                            onBlur={e => {
+                                const input = e.currentTarget;
+                                const quantity = input.valueAsNumber;
+                                input.value = String(item.quantity);
+                                if (Number.isInteger(quantity) && quantity >= 1 && quantity <= 100
+                                    && quantity !== item.quantity) {
+                                    void handleQuantityChange(item.productId, quantity);
+                                }
+                            }}
                         />
                         {item.specialRequests && <p>Побажання: {item.specialRequests}</p>}
                         <button onClick={() => handleRemove(item.productId)}>Видалити</button>

@@ -43,6 +43,14 @@ public class CartController(ICartService cartService) : ControllerBase
         {
             return BadRequest(new ApiResponse<object> { Success = false, Message = ex.Message });
         }
+        catch (QuantityValidationException ex)
+        {
+            return BadRequest(new ApiResponse<object>
+            {
+                Success = false,
+                Message = ex.Message
+            });
+        }
     }
 
     [HttpPut("items/{productId}")]
@@ -56,6 +64,14 @@ public class CartController(ICartService cartService) : ControllerBase
         catch (KeyNotFoundException ex)
         {
             return NotFound(new ApiResponse<object> { Success = false, Message = ex.Message });
+        }
+        catch (QuantityValidationException ex)
+        {
+            return BadRequest(new ApiResponse<object>
+            {
+                Success = false,
+                Message = ex.Message
+            });
         }
     }
 
