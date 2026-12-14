@@ -67,6 +67,22 @@
 
 Повторная сборка Backend — 0 ошибок, 2 NU1903. В предыдущей полной сборке также были 2 CS8604. EF Core не обнаружил расхождений модели. TypeScript, сборка Vite, ESLint CartPage и git diff --check прошли. Полный ESLint до правки — 13 ошибок и 1 предупреждение, после — 12 ошибок и 1 предупреждение в девяти других файлах. Новых ошибок нет.
 
+## BE-02 после слияния 14.12.2026
+
+[PR #4](https://github.com/Elpis-creator/project-C.O.F.F.E.E./pull/4) — MERGED в `development`, SHA `daf47a8cb5eda60cfde03acc75c6333da82ac048`. Перед слиянием GitHub показывал OPEN, MERGEABLE и CLEAN. GitHub Actions workflows — 0. В gh pr checks и gh pr checks --required нет результатов, обязательных проверок ветки нет. Основание для слияния — согласованные локальные проверки.
+
+| Проверка | Результат |
+| --- | --- |
+| История и файлы | Fast-forward с `0eedae9`. Оба коммита, миграция, tests/BE-02, AGENTS.md и документация присутствуют |
+| Сравнение с `86c26bd` | Одинаковое дерево `33744fee1d7db6f608b6de67ce6bf5824a6d414f`. Повторный запуск 84 тестов не потребовался |
+| dotnet build Backend/project-coffee.csproj | Код 0, ошибок 0, предупреждений 4 |
+| dotnet ef migrations has-pending-model-changes --project Backend/project-coffee.csproj | Код 0, расхождений нет |
+| git diff --check | Код 0 для рабочего дерева и диапазона 0eedae9..HEAD |
+| coffee-v2 | Backend /api/Product, Swagger и Frontend / вернули HTTP 200. PostgreSQL healthy, Redis running |
+| PostgreSQL в транзакции только для чтения | Последняя миграция 20261214191521_AddQuantityConstraints. CK_CartItem_Quantity и CK_OrderProduct_Quantity валидированы, диапазон 1–100. Нарушений и пустых заказов нет |
+
+После проверок статус BE-02 изменён с Testing на Done. На доске 4 из 27 (14,8 %), Backlog Part 2 — 23. Week 1 — 4 из 6 (66,7 %).
+
 ## Шаблон следующего прогона
 
 - Задача, дата, ветка, коммит и незакоммиченные изменения — …
