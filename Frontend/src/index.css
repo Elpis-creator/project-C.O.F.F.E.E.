@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+html {
+    scrollbar-gutter: stable;
+}
+
+@layer base {
+  body { background: #fcfaf7; color: #564a41; font-family: Inter, system-ui, sans-serif; }
+  h1, h2 { font-family: "Space Grotesk", system-ui, sans-serif; color: #201711; }
+  :where(h1, p, li, span, div) { overflow-wrap: anywhere; }
+  :where(input, select, form, li, div) { min-width: 0; }
+  input, select { max-width: 100%; }
+  button { cursor: pointer; }
+  button:disabled { opacity: .65; cursor: default; }
+  :focus-visible { outline: 2px solid #884817; outline-offset: 3px; }
+}
+main form :is(input, select):focus { border-color: #9c591e; }
+@media (max-width: 640px) {
+  main :is(li, form, div).flex.items-center.justify-between { flex-wrap: wrap; gap: .75rem; }
+  main form :is(input:not([type=checkbox]), select) { font-size: 16px; }
+}

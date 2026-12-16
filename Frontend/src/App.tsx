@@ -13,6 +13,11 @@ import CategoriesPage from "./pages/CategoryPage";
 import OrderDetailsPage from "./pages/orders/OrderDetailsPage";
 import CartPage from "./pages/CartPage";
 
+import HomePage from "./pages/Home";
+import AppLayout from "./components/AppLayout";
+import { RequireAuth } from "./components/RequireAuth";
+import AdminOrdersPage from "./pages/orders/AdminOrders";
+
 function App() {
     const dispatch = useDispatch();
     const [isLoading, setIsLoading] = useState(true);
@@ -39,22 +44,28 @@ function App() {
     }, [dispatch]);
 
     if (isLoading) {
-        return <h1>Loading...</h1>;
+        return <p role="status" className="p-8 text-center">Завантаження…</p>;
     }
 
     return (
         <BrowserRouter>
             <Routes>
-                <Route path="/auth/login" element={<LoginPage />} />
-                <Route path="/auth/register" element={<RegisterPage />} />
-                <Route path="/" element={<h1>Welcome to C.O.F.F.E.E.</h1>} />
-
-                <Route path="/products" element={<ProductsPage />} />
-                <Route path="/orders" element={<OrdersPage />} />
-                <Route path="/profile" element={<ProfilePage />} />
-                 <Route path="/categories" element={<CategoriesPage />} />
-                <Route path="/orders/:id" element={<OrderDetailsPage />} />
-                <Route path="/cart" element={<CartPage />} />
+                <Route element={<AppLayout />}>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/auth/login" element={<LoginPage />} />
+                    <Route path="/auth/register" element={<RegisterPage />} />
+                    <Route path="/products" element={<ProductsPage />} />
+                    <Route path="/categories" element={<CategoriesPage />} />
+                    <Route element={<RequireAuth />}>
+                        <Route path="/orders" element={<OrdersPage />} />
+                        <Route path="/profile" element={<ProfilePage />} />
+                        <Route path="/orders/:id" element={<OrderDetailsPage />} />
+                        <Route path="/cart" element={<CartPage />} />
+                    </Route>
+                    <Route element={<RequireAuth admin />}>
+                        <Route path="/admin/orders" element={<AdminOrdersPage />} />
+                    </Route>
+                </Route>
             </Routes>
         </BrowserRouter>
     );
