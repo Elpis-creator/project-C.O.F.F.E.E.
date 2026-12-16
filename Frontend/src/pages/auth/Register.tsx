@@ -54,103 +54,109 @@ export default function RegisterPage() {
     };
 
     return (
-        <div>
-            <h1>Реєстрація</h1>
+        <div className="min-h-[calc(100dvh-92px)] bg-[#fcfaf7] flex items-center justify-center px-6 py-10 font-['Inter',system-ui,sans-serif] text-[#564a41]">
+            <div className="w-full max-w-[380px]">
+                <h1 className="font-['Space_Grotesk',system-ui,sans-serif] text-[#201711] text-[26px] font-bold m-0 mb-6 text-center">Реєстрація</h1>
 
-            <form onSubmit={handleSubmit(sendData)}>
-                <div>
-                    <label htmlFor="name">Ім'я</label>
+                <form onSubmit={handleSubmit(sendData)} className="border border-[#e6ded2] rounded-[16px] bg-white p-6 flex flex-col gap-4">
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="name" className="text-[13px] font-medium text-[#201711]">Ім'я</label>
 
-                    <input
-                        id="name"
-                        type="text"
-                        autoComplete="given-name"
-                        {...register("name")}
-                    />
+                        <input
+                            id="name"
+                            type="text"
+                            autoComplete="given-name"
+                            {...register("name")}
+                            className="border border-[#e6ded2] rounded-[10px] px-3 py-2 text-[13.5px] outline-none focus:border-[#b8742e]"
+                        />
 
-                    {errors.name && (
-                        <p>{errors.name.message}</p>
-                    )}
-                </div>
+                        {errors.name && (
+                            <p className="text-[12.5px] text-[#914b15] m-0">{errors.name.message}</p>
+                        )}
+                    </div>
 
-                <div>
-                    <label htmlFor="lastName">Прізвище</label>
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="lastName" className="text-[13px] font-medium text-[#201711]">Прізвище</label>
 
-                    <input
-                        id="lastName"
-                        type="text"
-                        autoComplete="family-name"
-                        {...register("lastName")}
-                    />
+                        <input
+                            id="lastName"
+                            type="text"
+                            autoComplete="family-name"
+                            {...register("lastName")}
+                            className="border border-[#e6ded2] rounded-[10px] px-3 py-2 text-[13.5px] outline-none focus:border-[#b8742e]"
+                        />
 
-                    {errors.lastName && (
-                        <p>{errors.lastName.message}</p>
-                    )}
-                </div>
+                        {errors.lastName && (
+                            <p className="text-[12.5px] text-[#914b15] m-0">{errors.lastName.message}</p>
+                        )}
+                    </div>
 
-                <div>
-                    <label htmlFor="email">Email</label>
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="email" className="text-[13px] font-medium text-[#201711]">Email</label>
 
-                    <input
-                        id="email"
-                        type="email"
-                        autoComplete="email"
-                        {...register("email")}
-                    />
+                        <input
+                            id="email"
+                            type="email"
+                            autoComplete="email"
+                            {...register("email")}
+                            className="border border-[#e6ded2] rounded-[10px] px-3 py-2 text-[13.5px] outline-none focus:border-[#b8742e]"
+                        />
 
-                    {errors.email && (
-                        <p>{errors.email.message}</p>
-                    )}
-                </div>
+                        {errors.email && (
+                            <p className="text-[12.5px] text-[#914b15] m-0">{errors.email.message}</p>
+                        )}
+                    </div>
 
-                <div>
-                    <label htmlFor="password">Пароль</label>
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="password" className="text-[13px] font-medium text-[#201711]">Пароль</label>
 
-                    <input
-                        id="password"
-                        type="password"
-                        autoComplete="new-password"
-                        {...register("password")}
-                    />
+                        <input
+                            id="password"
+                            type="password"
+                            autoComplete="new-password"
+                            {...register("password")}
+                            className="border border-[#e6ded2] rounded-[10px] px-3 py-2 text-[13.5px] outline-none focus:border-[#b8742e]"
+                        />
 
-                    {errors.password && (
-                        <p>{errors.password.message}</p>
-                    )}
-                </div>
+                        {errors.password && (
+                            <p className="text-[12.5px] text-[#914b15] m-0">{errors.password.message}</p>
+                        )}
+                    </div>
 
-                <div>
-                    <label htmlFor="confirmPassword">
-                        Підтвердження пароля
-                    </label>
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="confirmPassword" className="text-[13px] font-medium text-[#201711]">
+                            Підтвердження пароля
+                        </label>
 
-                    <input
-                        id="confirmPassword"
-                        type="password"
-                        autoComplete="new-password"
-                        {...register("confirmPassword")}
-                    />
+                        <input
+                            id="confirmPassword"
+                            type="password"
+                            autoComplete="new-password"
+                            {...register("confirmPassword")}
+                            className="border border-[#e6ded2] rounded-[10px] px-3 py-2 text-[13.5px] outline-none focus:border-[#b8742e]"
+                        />
 
-                    {errors.confirmPassword && (
-                        <p>{errors.confirmPassword.message}</p>
-                    )}
-                </div>
+                        {errors.confirmPassword && (
+                            <p className="text-[12.5px] text-[#914b15] m-0">{errors.confirmPassword.message}</p>
+                        )}
+                    </div>
 
-                {error && <p>{error}</p>}
+                    {error && <p role="alert" className="text-[13px] text-[#914b15] m-0">{error}</p>}
 
-                <button type="submit" disabled={isSubmitting}>
-                    {isSubmitting
-                        ? "Реєстрація..."
-                        : "Зареєструватись"}
-                </button>
+                    <button type="submit" disabled={isSubmitting} className="bg-[#99541d] hover:bg-[#793f13] disabled:opacity-60 text-white rounded-[10px] py-2.5 text-[14px] font-medium transition-colors cursor-pointer">
+                        {isSubmitting
+                            ? "Реєстрація..."
+                            : "Зареєструватись"}
+                    </button>
 
-                <p>
-                    Вже є акаунт?{" "}
-                    <Link to="/login">
-                        Увійти
-                    </Link>
-                </p>
-            </form>
+                    <p className="text-[13px] text-[#564a41] text-center m-0">
+                        Вже є акаунт?{" "}
+                        <Link to="/auth/login" className="text-[#914b15] hover:text-[#a26426] font-medium">
+                            Увійти
+                        </Link>
+                    </p>
+                </form>
+            </div>
         </div>
     );
 }
-

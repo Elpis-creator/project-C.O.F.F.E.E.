@@ -14,7 +14,7 @@ export default function OrderDetailsPage() {
             const data = await getOrderById(id);
             setOrder(data);
         } catch {
-            setError("Failed to load order.");
+            setError("Не вдалося завантажити замовлення.");
         }
     };
 
@@ -23,7 +23,7 @@ export default function OrderDetailsPage() {
     }, [id]);
 
     if (error) {
-        return <p>{error}</p>;
+        return <p role="alert" className="p-8 text-center text-[#914b15]">{error}</p>;
     }
 
     if (!order) {
@@ -31,20 +31,24 @@ export default function OrderDetailsPage() {
     }
 
     return (
-        <div>
-            <h1>Замовлення #{order.id}</h1>
-            <p>Статус: {order.status}</p>
-            <p>Час самовивозу: {order.expectedPickupTime}</p>
-            <p>Створено: {order.createdAt}</p>
+        <div className="min-h-[calc(100dvh-92px)] bg-[#fcfaf7] font-['Inter',system-ui,sans-serif] text-[#564a41]">
+            <div className="max-w-[640px] mx-auto px-4 sm:px-8 py-10">
+                <h1 className="font-['Space_Grotesk',system-ui,sans-serif] text-[#201711] text-3xl font-bold m-0 mb-4">Замовлення #{order.id}</h1>
+                <div className="border border-[#e6ded2] rounded-[16px] bg-white p-5">
+                    <p className="text-[13px] text-[#564a41] m-0">Статус: {order.status}</p>
+                    <p className="text-[13px] text-[#564a41] m-0">Час самовивозу: {order.expectedPickupTime}</p>
+                    <p className="text-[13px] text-[#564a41] m-0 mb-3">Створено: {order.createdAt}</p>
 
-            <ul>
-                {order.items.map((item) => (
-                    <li key={item.productId}>
-                        {item.productName} — {item.quantity} шт. по {item.currentPrice}
-                        {item.specialRequests && <span> ({item.specialRequests})</span>}
-                    </li>
-                ))}
-            </ul>
+                    <ul className="border-t border-[#e6ded2] pt-3 flex flex-col gap-1.5 list-none m-0 p-0">
+                        {order.items.map((item) => (
+                            <li key={item.productId} className="text-[13px] text-[#201711]">
+                                {item.productName} — {item.quantity} шт. по {item.currentPrice}
+                                {item.specialRequests && <span className="text-[#564a41]"> ({item.specialRequests})</span>}
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            </div>
         </div>
     );
 }

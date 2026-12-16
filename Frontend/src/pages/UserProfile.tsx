@@ -22,7 +22,7 @@ export default function ProfilePage() {
             setBirthDate(data.birthDate ?? "");
             setPreferences(data.preferences ?? "");
         } catch {
-            setError("Failed to load profile.");
+            setError("Не вдалося завантажити профіль.");
         }
     };
 
@@ -43,55 +43,64 @@ export default function ProfilePage() {
             const updated = await updateMyProfile(request);
             setProfile(updated);
         } catch {
-            setError("Failed to update profile.");
+            setError("Не вдалося оновити профіль.");
         }
     };
 
     if (!profile) {
-        return <p>Завантаження...</p>;
+        return <p role="status" className="p-6">{error || "Завантаження..."}</p>;
     }
 
     return (
-        <div>
-            <h1>Мій профіль</h1>
-
-            <p>Email: {profile.email}</p>
-            <p>Роль: {profile.role}</p>
-
-            <form onSubmit={handleUpdate}>
-                <div>
-                    <label>Ім'я</label>
-                    <input value={name} onChange={(e) => setName(e.target.value)} />
+        <div className="min-h-[calc(100dvh-92px)] bg-[#fcfaf7] font-['Inter',system-ui,sans-serif] text-[#564a41]">
+            <div className="max-w-[640px] mx-auto px-4 sm:px-8 py-10">
+                <div className="flex items-center gap-4 mb-7">
+                    <div className="w-14 h-14 rounded-full bg-[#221912] text-[#fbf6ef] flex items-center justify-center font-['Space_Grotesk',system-ui,sans-serif] font-semibold text-lg shrink-0">
+                        {profile.name[0]}{profile.lastName[0]}
+                    </div>
+                    <div>
+                        <h1 className="font-['Space_Grotesk',system-ui,sans-serif] text-[#201711] text-xl font-bold m-0">Мій профіль</h1>
+                        <p className="text-[13px] text-[#564a41] m-0 mt-0.5">Email: {profile.email}</p>
+                        <p className="text-[13px] text-[#564a41] m-0">Роль: {profile.role}</p>
+                    </div>
                 </div>
 
-                <div>
-                    <label>Прізвище</label>
-                    <input value={lastName} onChange={(e) => setLastName(e.target.value)} />
-                </div>
+                <form onSubmit={handleUpdate} className="border border-[#e6ded2] rounded-[16px] p-5 sm:p-6 bg-white flex flex-col gap-3.5">
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="name" className="text-[13px] font-medium text-[#201711]">Ім'я</label>
+                        <input id="name" value={name} onChange={(e) => setName(e.target.value)} className="border border-[#e6ded2] rounded-[10px] px-3 py-2 text-[13.5px] outline-none focus:border-[#b8742e]" />
+                    </div>
 
-                <div>
-                    <label>Телефон</label>
-                    <input value={phone} onChange={(e) => setPhone(e.target.value)} />
-                </div>
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="lastName" className="text-[13px] font-medium text-[#201711]">Прізвище</label>
+                        <input id="lastName" value={lastName} onChange={(e) => setLastName(e.target.value)} className="border border-[#e6ded2] rounded-[10px] px-3 py-2 text-[13.5px] outline-none focus:border-[#b8742e]" />
+                    </div>
 
-                <div>
-                    <label>Дата народження</label>
-                    <input
-                        type="date"
-                        value={birthDate}
-                        onChange={(e) => setBirthDate(e.target.value)}
-                    />
-                </div>
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="phone" className="text-[13px] font-medium text-[#201711]">Телефон</label>
+                        <input id="phone" value={phone} onChange={(e) => setPhone(e.target.value)} className="border border-[#e6ded2] rounded-[10px] px-3 py-2 text-[13.5px] outline-none focus:border-[#b8742e]" />
+                    </div>
 
-                <div>
-                    <label>Побажання</label>
-                    <input value={preferences} onChange={(e) => setPreferences(e.target.value)} />
-                </div>
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="birthDate" className="text-[13px] font-medium text-[#201711]">Дата народження</label>
+                        <input
+                            id="birthDate" type="date"
+                            value={birthDate}
+                            onChange={(e) => setBirthDate(e.target.value)}
+                            className="border border-[#e6ded2] rounded-[10px] px-3 py-2 text-[13.5px] outline-none focus:border-[#b8742e]"
+                        />
+                    </div>
 
-                {error && <p>{error}</p>}
+                    <div className="flex flex-col gap-1.5">
+                        <label htmlFor="preferences" className="text-[13px] font-medium text-[#201711]">Побажання</label>
+                        <input id="preferences" value={preferences} onChange={(e) => setPreferences(e.target.value)} className="border border-[#e6ded2] rounded-[10px] px-3 py-2 text-[13.5px] outline-none focus:border-[#b8742e]" />
+                    </div>
 
-                <button type="submit">Зберегти</button>
-            </form>
+                    {error && <p role="alert" className="text-[13px] text-[#914b15]">{error}</p>}
+
+                    <button type="submit" className="bg-[#99541d] hover:bg-[#793f13] text-white rounded-[10px] px-4 py-2 text-[13.5px] font-medium transition-colors cursor-pointer self-start">Зберегти</button>
+                </form>
+            </div>
         </div>
     );
 }
